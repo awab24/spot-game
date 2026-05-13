@@ -1,6 +1,7 @@
 package application;
 
 import javafx.application.*;
+
 import javafx.scene.layout.*;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -31,10 +32,12 @@ public class Main extends Application{
     private AudioClip missSound;
     private AudioClip disappearSound;
     Random random = new Random();
+    
+	//Define game pane as a class variable
+    Pane gamePane = new Pane();
+    
     //Labels
     private Label scoreLabel =  new Label();
-    
-    
     private Label livesLabel =  new Label();
     private Label levelLabel=   new Label();
     private Timeline spotGenerator;
@@ -48,23 +51,22 @@ public class Main extends Application{
         spotGenerator.setCycleCount(Timeline.INDEFINITE);
         spotGenerator.play();
     }
-	//Define game pane as a class variable
-    Pane gamePane = new Pane();
+
     
     
     private void loadSounds() {
 
         try {
             hitSound = new AudioClip(
-                getClass().getResource("/hit.wav").toExternalForm()
+                getClass().getResource("/hit.mp3").toExternalForm()
             );
 
             missSound = new AudioClip(
-                getClass().getResource("/miss.wav").toExternalForm()
+                getClass().getResource("/miss.mp3").toExternalForm()
             );
 
             disappearSound = new AudioClip(
-                getClass().getResource("/disappear.wav").toExternalForm()
+                getClass().getResource("/disappear.mp3").toExternalForm()
             );
 
         } catch (Exception e) {
@@ -117,8 +119,9 @@ public class Main extends Application{
         
         
         updateLabels();
-        startSpotGenerator();//timeline
         loadSounds();
+        startSpotGenerator();//timeline
+
 		//Stage
 		stage.setTitle("Spot on game");
 		stage.setScene(scene);
@@ -209,6 +212,9 @@ public class Main extends Application{
         
 
         spot.setOnMouseClicked(event -> {
+        	
+        	//to prevent the event from propagating to the pane handler
+        	event.consume();
             animation.stop();
 
             if (hitSound != null) {
